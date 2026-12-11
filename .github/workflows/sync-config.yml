@@ -3,7 +3,7 @@ name: Sync Config to EC2
 on:
   workflow_dispatch:
   push:
-    branches: [ development ]
+    branches: [ main, development ]
     paths: [ 'test/config/**' ]
 
 jobs:
@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: development
       - name: Sync files to EC2
         env:
           KEY: ${{ secrets.EC2_SSH_KEY }}
