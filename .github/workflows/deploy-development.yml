@@ -22,15 +22,15 @@ jobs:
 
       - name: Sync files to server
         env:
-          SERVER_HOST: ${{ secrets.SERVER_HOST }}
-          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ vars.SERVER_HOST }}
+          SERVER_USER: ${{ vars.SERVER_USER }}
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
           SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
 
           if [ -z "$SERVER_HOST" ] || [ -z "$SERVER_USER" ] || [ -z "$SERVER_SSH_KEY" ] || [ -z "$SERVER_KNOWN_HOSTS" ]; then
-            echo "Set SERVER_HOST, SERVER_USER, SERVER_SSH_KEY, and SERVER_KNOWN_HOSTS repository secrets." >&2
+            echo "Set SERVER_HOST and SERVER_USER repository variables, and SERVER_SSH_KEY and SERVER_KNOWN_HOSTS repository secrets." >&2
             exit 1
           fi
 
