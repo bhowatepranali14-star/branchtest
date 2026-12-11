@@ -2,9 +2,6 @@ name: Sync Config to EC2
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main, development ]
-    paths: [ 'test/config/**' ]
 
 jobs:
   sync:
