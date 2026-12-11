@@ -1,0 +1,20 @@
+name: Sync Config to EC2
+
+on:
+  push:
+    branches: [ development ]
+    paths: [ 'test/config/**' ]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync files to EC2
+        env:
+          KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$KEY" > ~/.ssh/id_rsa && chmod 600 ~/.ssh/id_rsa
+          ssh -o StrictHostKeyChecking=no ubuntu@13.201.222.246 "mkdir -p /home/ubuntu/test/test/config"
+          rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" test/config/ ubuntu@13.201.222.246:/home/ubuntu/test/test/config/
