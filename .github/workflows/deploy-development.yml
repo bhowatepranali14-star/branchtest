@@ -29,12 +29,10 @@ jobs:
         run: |
           set -euo pipefail
 
-          for name in SERVER_HOST SERVER_USER SERVER_SSH_KEY SERVER_KNOWN_HOSTS; do
-            if [ -z "${!name}" ]; then
-              echo "Required repository secret is missing: $name" >&2
-              exit 1
-            fi
-          done
+          if [ -z "$SERVER_HOST" ] || [ -z "$SERVER_USER" ] || [ -z "$SERVER_SSH_KEY" ] || [ -z "$SERVER_KNOWN_HOSTS" ]; then
+            echo "Set SERVER_HOST, SERVER_USER, SERVER_SSH_KEY, and SERVER_KNOWN_HOSTS repository secrets." >&2
+            exit 1
+          fi
 
           install -d -m 700 "$HOME/.ssh"
           printf '%s\n' "$SERVER_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
